@@ -1,0 +1,18 @@
+services:
+  gateway-nginx:
+    image: nginx:alpine
+    container_name: gateway_nginx
+    network_mode: "host"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./cotizar.cgi:/usr/lib/cgi-bin/rpc/cotizar.cgi
+    restart: always
+
+  jvm-saldo-backend:
+    image: eclipse-temurin:17-jre-alpine
+    container_name: jvm_saldo_backend
+    network_mode: "host"
+    volumes:
+      - ../out:/app
+    command: ["java", "-cp", "/app", "mx.ipn.esimecu.rpc.ServicioSaldo"]
+    restart: always
